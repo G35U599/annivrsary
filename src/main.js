@@ -943,6 +943,16 @@ function renderTimeline() {
       const btn = photoEl(item, flatIdx, year)
       btn.dataset.full = `./${item.src}`
       btn.dataset.year = year
+      btn.classList.add('photo--stack')
+      // Add 2 stacked layers behind for baraja effect
+      const layer1 = document.createElement('div')
+      layer1.className = 'photo__stack-layer photo__stack-layer--1'
+      layer1.innerHTML = `<img src="./${item.thumb}" alt="" width="400" height="300" />`
+      const layer2 = document.createElement('div')
+      layer2.className = 'photo__stack-layer photo__stack-layer--2'
+      layer2.innerHTML = `<img src="./${item.thumb}" alt="" width="400" height="300" />`
+      btn.appendChild(layer1)
+      btn.appendChild(layer2)
       slide.appendChild(btn)
       wrapper.appendChild(slide)
     })
@@ -1225,6 +1235,7 @@ function setupMusic() {
   audio.volume = 0.72
   audio.preload = 'auto'
   let playing = false
+  let autoplayAttempted = false
   function showToast(msg) {
     if (!toast) return
     toast.textContent = msg
@@ -1249,6 +1260,8 @@ function setupMusic() {
     return null
   }
   async function attemptAutoplay(){
+    if (autoplayAttempted) return false
+    autoplayAttempted = true
     const url = await tryLoadAudio()
     if (!url) return false
     if (audio.src !== new URL(url, location.href).href) audio.src = url
@@ -1261,27 +1274,26 @@ function setupMusic() {
       return false
     }
   }
-  // intenta autoplay en cuanto carga, y reintenta al primer gesto si el navegador lo bloqueó
-  attemptAutoplay().then(ok => {
-    if (!ok){
-      const onFirstGesture = () => {
-        if (playing) return
-        attemptAutoplay().then(got => { if (got) cleanup() })
-      }
-      const cleanup = () => {
-        window.removeEventListener('click', onFirstGesture)
-        window.removeEventListener('touchstart', onFirstGesture)
-        window.removeEventListener('keydown', onFirstGesture)
-        window.removeEventListener('scroll', onFirstGesture)
-      }
-      window.addEventListener('click', onFirstGesture, { once: true, passive: true })
-      window.addEventListener('touchstart', onFirstGesture, { once: true, passive: true })
-      window.addEventListener('keydown', onFirstGesture, { once: true, passive: true })
-      window.addEventListener('scroll', onFirstGesture, { once: true, passive: true })
-      // hint sutil tras 1.2s si sigue bloqueado
-      setTimeout(() => { if (!playing) showToast('♫ Tocá cualquier parte para que suene “Por siempre”') }, 1200)
-    }
-  })
+  // intenta autoplay inmediato
+  attemptAutoplay()
+  // reintenta en CUALQUIER interacción del usuario
+  const onAnyGesture = () => {
+    if (playing) return
+    attemptAutoplay().then(ok => { if (ok) cleanup() })
+  }
+  const cleanup = () => {
+    window.removeEventListener('click', onAnyGesture)
+    window.removeEventListener('touchstart', onAnyGesture)
+    window.removeEventListener('keydown', onAnyGesture)
+    window.removeEventListener('scroll', onAnyGesture)
+    window.removeEventListener('mousemove', onAnyGesture)
+  }
+  window.addEventListener('click', onAnyGesture, { once: true, passive: true })
+  window.addEventListener('touchstart', onAnyGesture, { once: true, passive: true })
+  window.addEventListener('keydown', onAnyGesture, { once: true, passive: true })
+  window.addEventListener('scroll', onAnyGesture, { once: true, passive: true })
+  window.addEventListener('mousemove', onAnyGesture, { once: true, passive: true })
+  setTimeout(() => { if (!playing) showToast('♫ Tocá cualquier parte para que suene "Por siempre"') }, 1500)
   btn.addEventListener('click', async () => {
     if (!playing) {
       const url = await tryLoadAudio()
