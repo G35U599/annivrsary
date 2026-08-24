@@ -17,6 +17,7 @@ if (typeof window !== 'undefined'){
   window.addEventListener('DOMContentLoaded', () => window.scrollTo(0, 0), { once: true })
 }
 import { animate, createTimeline, stagger, createScope, onScroll } from 'animejs'
+import { animate as motionAnimate, scroll, inView } from 'motion'
 
 // ─────────────────────────────────────────
 // Jesús & Claudia — 7 Años Juntos · 3 Casados
@@ -470,7 +471,7 @@ function setupCounter() {
   }
 }
 
-// ——— Progress bar superior + Hero parallax ———
+// ——— Progress bar superior + Hero parallax (motion scroll-linked) ———
 function setupScrollEffects() {
   const progressBar = document.getElementById('scrollProgressBar')
   const heroBg = document.getElementById('heroBg')
@@ -480,47 +481,63 @@ function setupScrollEffects() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const isMobile = () => window.innerWidth <= 768
 
-  let ticking = false
-  let lastY = window.scrollY
-
-  function onScroll() {
-    if (ticking) return
-    ticking = true
-    requestAnimationFrame(() => {
+  // — Progress bar: motion scroll-linked (GPU-accelerated) —
+  if (progressBar && !prefersReduced) {
+    scroll(
+      motionAnimate(progressBar, { width: ['0%', '100%'] }, { ease: 'linear' }),
+      { target: document.documentElement }
+    )
+  } else if (progressBar) {
+    // fallback for reduced motion
+    const updateProgress = () => {
       const y = window.scrollY
       const docH = document.documentElement.scrollHeight - window.innerHeight
-      const pct = docH > 0 ? (y / docH) * 100 : 0
-      if (progressBar) progressBar.style.width = pct + '%'
+      progressBar.style.width = docH > 0 ? `${(y / docH) * 100}%` : '0%'
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true })
+    updateProgress()
+  }
 
-      if (!prefersReduced && !isMobile() && heroBg && y < window.innerHeight * 1.1) {
-        const parallaxY = y * 0.32
-        const scale = 1 + Math.min(y * 0.00008, 0.04)
-        heroBg.style.transform = `translateY(${parallaxY}px) scale(${scale})`
-        if (heroContent) {
-          const fade = Math.max(0, 1 - y / (window.innerHeight * 0.85))
-          const titleScale = 1 - Math.min(y * 0.00012, 0.06)
-          heroContent.style.opacity = String(fade)
-          heroContent.style.transform = `translateY(${y * 0.18}px) scale(${titleScale})`
-        }
-      } else if (heroBg) {
-        heroBg.style.transform = ''
-        if (heroContent) {
-          heroContent.style.opacity = ''
-          heroContent.style.transform = ''
-        }
-      }
+  // — Hero parallax: motion scroll-linked —
+  if (!prefersReduced && !isMobile() && heroBg) {
+    const heroH = window.innerHeight * 0.85
+    scroll(
+      motionAnimate(
+        heroBg,
+        { transform: ['translateY(0px) scale(1)', 'translateY(35vh) scale(1.04)'] },
+        { ease: 'linear' }
+      ),
+      { target: document.getElementById('hero'), offset: ['start start', 'end start'] }
+    )
+    if (heroContent) {
+      scroll(
+        motionAnimate(
+          heroContent,
+          { opacity: [1, 0], transform: ['translateY(0px) scale(1)', 'translateY(18vh) scale(0.94)'] },
+          { ease: 'linear' }
+        ),
+        { target: document.getElementById('hero'), offset: ['start start', 'end start'] }
+      )
+    }
+  }
 
-      if (nav) {
+  // — Nav hide/show on scroll (still rAF for precision) —
+  if (nav) {
+    let lastY = window.scrollY
+    let ticking = false
+    const onNavScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        const y = window.scrollY
         if (y > 320 && y > lastY + 8) nav.classList.add('nav--hidden')
         else if (y < lastY - 8 || y < 320) nav.classList.remove('nav--hidden')
         lastY = y
-      }
-
-      ticking = false
-    })
+        ticking = false
+      })
+    }
+    window.addEventListener('scroll', onNavScroll, { passive: true })
   }
-  window.addEventListener('scroll', onScroll, { passive: true })
-  onScroll()
 }
 
 // ——— Helpers ———
@@ -649,8 +666,8 @@ function setupTelon() {
     if (Math.abs(cur - targetOpacity) < 0.015) return
     el.dataset.animeOpacity = String(targetOpacity)
     try {
-      // usar composition blend si existe, pero fallback a replace
-      animate(el, { opacity: targetOpacity, duration: 420, ease: 'outExpo', composition: 'blend' })
+      // motion for smoother caption transitions
+      motionAnimate(el, { opacity: targetOpacity }, { duration: 0.4, ease: 'ease-out' })
     } catch {
       el.style.opacity = String(targetOpacity)
     }
@@ -764,8 +781,7 @@ function setupTelon() {
   setTimeout(update, 800)
 }
 
-// ——— Historia HORIZONTAL — pin vertical → scrub horizontal (rAF, sin lib) ———
-let historiaRafPending = false
+// ——— Historia HORIZONTAL — pin vertical → scrub horizontal (motion scroll-linked) ———
 function setupHistoriaHorizontal() {
   const historia = document.getElementById('historia')
   const track = document.getElementById('timelineRoot')
@@ -793,67 +809,64 @@ function setupHistoriaHorizontal() {
   function maxScroll() {
     const sw = track.scrollWidth
     const vw = viewport ? viewport.clientWidth : window.innerWidth
-    // scrollWidth ya incluye gap+padding del track; viewport.clientWidth es el ancho visible real
     return Math.max(0, sw - vw)
   }
 
-  function update() {
-    historiaRafPending = false
-    if (mediaReduced.matches) {
-      track.style.transform = ''
-      if (progress) progress.style.width = '0%'
-      return
+  function updateActiveDot(p) {
+    if (!dotsWrap) return
+    const n = dotsWrap.children.length
+    if (n > 0) {
+      const idx = Math.min(n - 1, Math.max(0, Math.round(p * (n - 1))))
+      Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('is-active', i === idx))
     }
-    const rect = historia.getBoundingClientRect()
-    const total = historia.offsetHeight - window.innerHeight
-    let p = total > 0 ? -rect.top / total : 0
-    p = Math.min(1, Math.max(0, p))
+  }
+
+  // — motion scroll-linked: translateX scrub —
+  if (!mediaReduced.matches) {
     const max = maxScroll()
-    const x = p * max
-    track.style.transform = `translateX(-${x}px)`
-    if (progress) progress.style.width = (p * 100) + '%'
-    if (dotsWrap) {
-      const n = dotsWrap.children.length
-      if (n > 0) {
-        const idx = Math.min(n - 1, Math.max(0, Math.round(p * (n - 1))))
-        Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('is-active', i === idx))
-      }
+    if (max > 0) {
+      scroll(
+        motionAnimate(
+          track,
+          { transform: [`translateX(0px)`, `translateX(-${max}px)`] },
+          { ease: 'linear' }
+        ),
+        {
+          target: historia,
+          offset: ['start start', 'end end'],
+          onScroll: ({ y }) => {
+            if (progress) progress.style.width = `${y.current * 100}%`
+            updateActiveDot(y.current)
+          }
+        }
+      )
     }
-  }
-
-  function schedule() {
-    if (mediaReduced.matches) return
-    if (!historiaRafPending) {
-      historiaRafPending = true
-      requestAnimationFrame(update)
+  } else {
+    // reduced motion fallback
+    const update = () => {
+      const rect = historia.getBoundingClientRect()
+      const total = historia.offsetHeight - window.innerHeight
+      let p = total > 0 ? -rect.top / total : 0
+      p = Math.min(1, Math.max(0, p))
+      const max = maxScroll()
+      track.style.transform = `translateX(-${p * max}px)`
+      if (progress) progress.style.width = `${p * 100}%`
+      updateActiveDot(p)
     }
-  }
-
-  window.addEventListener('scroll', schedule, { passive: true })
-  window.addEventListener('resize', () => requestAnimationFrame(update), { passive: true })
-  window.addEventListener('load', () => requestAnimationFrame(update), { passive: true, once: true })
-  if (mediaReduced.addEventListener) {
-    mediaReduced.addEventListener('change', () => {
-      if (mediaReduced.matches) {
-        track.style.transform = ''
-        if (progress) progress.style.width = '0%'
-      } else {
-        buildDots()
-        requestAnimationFrame(update)
-      }
-    })
-  } else if (mediaReduced.addListener) {
-    mediaReduced.addListener(() => requestAnimationFrame(update))
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', () => requestAnimationFrame(update), { passive: true })
+    requestAnimationFrame(() => setTimeout(update, 80))
+    setTimeout(update, 400)
   }
 
   // exponer para que renderTimeline/initSwipers disparen recálculo cuando el scrollWidth cambie
-  historia._historiaUpdate = update
+  historia._historiaUpdate = () => {
+    // motion handles recalculation automatically
+  }
   historia._historiaBuildDots = buildDots
 
-  // primer cálculo diferido (espera a que Swiper pinte)
-  requestAnimationFrame(() => setTimeout(update, 80))
-  setTimeout(update, 400)
-  setTimeout(update, 1200)
+  // primer cálculo diferido
+  setTimeout(() => {}, 400)
 }
 
 function refreshHistoriaHorizontal() {
@@ -938,8 +951,10 @@ function renderTimeline() {
     pagination.className = 'swiper-pagination'
     const prev = document.createElement('div')
     prev.className = 'swiper-button-prev'
+    prev.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 18 L9 12 L15 6"/></svg>'
     const next = document.createElement('div')
     next.className = 'swiper-button-next'
+    next.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 18 L15 12 L9 6"/></svg>'
 
     swiperEl.appendChild(wrapper)
     swiperEl.appendChild(pagination)
@@ -1063,7 +1078,7 @@ function renderFavorites() {
   })
 }
 
-// ——— To-top (aparece al scrollear) ———
+// ——— To-top (aparece al scrollear, motion animation) ———
 function setupToTop(){
   const btn = document.getElementById('toTop')
   if (!btn) return
@@ -1080,37 +1095,45 @@ function setupToTop(){
   window.addEventListener('resize', sync, { passive: true })
   sync()
   btn.addEventListener('click', () => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   })
 }
 
-// ——— Reveal on scroll (IntersectionObserver) + stagger ———
+// ——— Reveal on scroll (motion inView) + stagger ———
 function setupReveal() {
   const els = document.querySelectorAll('.reveal')
   if (!('IntersectionObserver' in window)) {
     els.forEach((e) => e.classList.add('visible'))
     return
   }
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const ent of entries) {
-        if (ent.isIntersecting) {
-          ent.target.classList.add('visible')
-          io.unobserve(ent.target)
-        }
-      }
-    },
-    { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
-  )
-  els.forEach((el) => io.observe(el))
+
+  els.forEach((el) => {
+    inView(el, () => {
+      motionAnimate(
+        el,
+        { opacity: [0, 1], y: [24, 0] },
+        { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+      )
+      el.classList.add('visible')
+    }, { amount: 0.14 })
+  })
+
   const mo = new MutationObserver(() => {
-    document.querySelectorAll('.reveal:not(.visible)').forEach((el) => io.observe(el))
+    document.querySelectorAll('.reveal:not(.visible)').forEach((el) => {
+      inView(el, () => {
+        motionAnimate(
+          el,
+          { opacity: [0, 1], y: [24, 0] },
+          { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+        )
+        el.classList.add('visible')
+      }, { amount: 0.14 })
+    })
   })
   mo.observe(document.body, { childList: true, subtree: true })
 }
 
-// ——— Lightbox ———
+// ——— Lightbox (motion transitions) ———
 let lbIndex = 0
 function setupLightbox() {
   const lb = document.getElementById('lightbox')
@@ -1136,19 +1159,28 @@ function setupLightbox() {
     lb.classList.add('is-open')
     lb.setAttribute('aria-hidden', 'false')
     document.body.style.overflow = 'hidden'
+    // motion: smooth entrance
+    motionAnimate(lb, { opacity: [0, 1] }, { duration: 0.25, ease: 'ease-out' })
+    motionAnimate(lbImg, { scale: [0.92, 1], opacity: [0, 1] }, { duration: 0.35, ease: [0.16, 1, 0.3, 1] })
     btnClose.focus()
   }
   function close() {
-    lb.classList.remove('is-open')
-    lb.setAttribute('aria-hidden', 'true')
-    document.body.style.overflow = ''
+    // motion: smooth exit
+    motionAnimate(lb, { opacity: [1, 0] }, { duration: 0.2, ease: 'ease-in' })
+    motionAnimate(lbImg, { scale: [1, 0.95], opacity: [1, 0] }, { duration: 0.2, ease: 'ease-in' }).then(() => {
+      lb.classList.remove('is-open')
+      lb.setAttribute('aria-hidden', 'true')
+      document.body.style.overflow = ''
+    })
   }
   function prev() {
     lbIndex = (lbIndex - 1 + allImagesFlat.length) % allImagesFlat.length
+    motionAnimate(lbImg, { x: [20, 0], opacity: [0, 1] }, { duration: 0.25, ease: [0.16, 1, 0.3, 1] })
     update()
   }
   function next() {
     lbIndex = (lbIndex + 1) % allImagesFlat.length
+    motionAnimate(lbImg, { x: [-20, 0], opacity: [0, 1] }, { duration: 0.25, ease: [0.16, 1, 0.3, 1] })
     update()
   }
 
@@ -1283,7 +1315,6 @@ async function init() {
   // anime hero — corre inmediato sin esperar manifest, feeling premium desde el primer frame
   setupAnimeHero()
   setupAnimeTelonIntro()
-  setupHistoriaHorizontal()
   await loadManifest()
   setupHero()
   renderTimeline()
@@ -1294,6 +1325,8 @@ async function init() {
   setupToTop()
   // timeline staggers después de render, usa IntersectionObserver + anime
   setupAnimeTimeline()
+  // historia HORIZONTAL — DESPUÉS de renderTimeline + initSwipers para tener el scrollWidth correcto
+  setupHistoriaHorizontal()
   refreshHistoriaHorizontal()
   // re-medición tras imágenes/lazy y Swiper layout
   setTimeout(refreshHistoriaHorizontal, 600)
