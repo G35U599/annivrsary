@@ -220,7 +220,7 @@ html, body{width:100%; position:relative}
 }
 
 /* hero chars stagger — overflow hidden per line */
-.hero__title-line{ overflow:clip; display:flex; justify-content:center; gap:0.02em }
+.hero__title-line{ overflow:visible; display:flex; justify-content:center; gap:0.02em; padding-top:0.08em; padding-bottom:0.04em }
 .hero__title-line .char{
   display:inline-block; will-change:transform,opacity;
   overflow:visible;
@@ -251,12 +251,13 @@ html, body{width:100%; position:relative}
 }
 .hero__title{
   font-family:'Playfair Display', serif;
-  font-weight:600; line-height:0.92; margin-top:18px;
+  font-weight:600; line-height:1.02; margin-top:18px;
   font-size:clamp(2.4rem, 10vw, 5.8rem);
   letter-spacing:-0.03em;
   display:flex; flex-direction:column; align-items:center; gap:0.06em;
   text-shadow: 0 2px 20px rgba(0,0,0,0.24);
   max-width:100%; word-break:keep-all; overflow-wrap:break-word;
+  overflow:visible; padding-top:0.06em;
 }
 .hero__ampersand{
   font-family:'Cormorant Garamond', serif;
@@ -734,8 +735,9 @@ html, body{width:100%; position:relative}
 }
 .year-block__phrase{
   font-family:'Cormorant Garamond', serif; font-style:italic;
-  font-size:1.05rem; color:var(--ink-light); line-height:1.4;
-  flex-basis:100%;
+  font-size:0.96rem; color:var(--ink-light); line-height:1.45;
+  flex-basis:100%; white-space:normal; overflow:visible; word-break:break-word;
+  display:block; max-width:100%;
 }
 
 /* Swiper per year */
@@ -746,15 +748,16 @@ html, body{width:100%; position:relative}
 .year-swiper .swiper-pagination-bullet{opacity:0.3; background:var(--gold-dark)}
 .year-swiper .swiper-pagination-bullet-active{opacity:1; background:var(--gold)}
 .year-swiper .swiper-button-prev, .year-swiper .swiper-button-next{
-  width:38px; height:38px; border-radius:999px;
+  width:42px; height:42px; border-radius:999px;
   background:rgba(255,255,255,0.96); border:1px solid rgba(201,168,106,0.24);
   box-shadow:0 6px 18px rgba(44,44,44,0.12); color:var(--ink);
+  display:grid; place-items:center; padding:0;
 }
-.year-swiper .swiper-button-prev::after, .year-swiper .swiper-button-next::after{font-size:10px; font-weight:700; letter-spacing:0}
+.year-swiper .swiper-button-prev::after, .year-swiper .swiper-button-next::after{font-size:6px; font-weight:700; letter-spacing:0; line-height:1; display:block; transform:translateY(0.5px); width:100%; text-align:center}
 .year-swiper .swiper-button-prev:hover, .year-swiper .swiper-button-next:hover{transform:scale(1.06); background:#fff; border-color:var(--gold-light)}
 @media(max-width:640px){
-  .year-swiper .swiper-button-prev, .year-swiper .swiper-button-next{width:32px; height:32px}
-  .year-swiper .swiper-button-prev::after, .year-swiper .swiper-button-next::after{font-size:9px}
+  .year-swiper .swiper-button-prev, .year-swiper .swiper-button-next{width:36px; height:36px}
+  .year-swiper .swiper-button-prev::after, .year-swiper .swiper-button-next::after{font-size:5px}
   .year-swiper .swiper-pagination-bullet{width:6px; height:6px}
 }
 

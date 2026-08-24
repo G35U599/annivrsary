@@ -252,13 +252,15 @@ function setupAnimeTimeline() {
           // grid estimation: 3 cols desktop, 2 mobile
           const cols = isMobile ? (window.innerWidth <= 480 ? 1 : 2) : 3
           const rows = Math.ceil(photos.length / cols)
-          photos.forEach(p => { p.style.opacity = '0' })
+          // horizontal track usa translateX, no ocultar — se ven siempre, solo animar sutil si entran
+          const isHistoriaPin = document.getElementById('historiaSticky') !== null
+          if (!isHistoriaPin) photos.forEach(p => { p.style.opacity = '0' })
           animate(photos, {
-            scale: [0.92, 1],
-            opacity: [0, 1],
-            y: [16, 0],
-            duration: isMobile ? 560 : 700,
-            delay: stagger(isMobile ? 40 : 60, { grid: [cols, rows], from: 'center' }),
+            scale: [0.98, 1],
+            opacity: [isHistoriaPin ? 1 : 0, 1],
+            y: [isHistoriaPin ? 6 : 16, 0],
+            duration: isMobile ? 500 : 640,
+            delay: isHistoriaPin ? stagger(isMobile ? 30 : 45, { grid: [cols, rows], from: 'center' }) : stagger(isMobile ? 40 : 60, { grid: [cols, rows], from: 'center' }),
             ease: 'outExpo',
           })
           // head también con leve entradita si no estaba visible
