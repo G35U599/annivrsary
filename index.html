@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jesús & Claudia — 7 Años Juntos · 3 Años de Casados</title>
+    <meta name="description" content="Jesús & Claudia — 8 Feb 2019 nos hicimos novios, 23 Ago 2023 nos casamos. 7 años juntos, 3 de casados y toda una vida por delante. Nuestra historia en fotos 2018—2026." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♥</text></svg>">
+  </head>
+  <body>
+    <!-- Progress bar superior -->
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+    <!-- Nav flotante -->
+    <nav class="nav" id="nav">
+      <a href="#hero" class="nav__logo">J &amp; C</a>
+      <div class="nav__links">
+        <a href="#telon" class="nav__link">Nuestro Camino</a>
+        <a href="#historia" class="nav__link">Fotos</a>
+        <a href="#carta" class="nav__link">Carta</a>
+      </div>
+      <button class="nav__music" id="musicBtn" aria-label="Música" title="Música">
+        <span class="music-icon">♫</span>
+        <span class="music-text">Música</span>
+      </button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="hero__bg" id="heroBg" role="img" aria-label="Foto de boda Jesús y Claudia"></div>
+      <div class="hero__dots" id="heroDots" aria-hidden="true"></div>
+      <div class="hero__overlay"></div>
+      <div class="hero__hearts" aria-hidden="true">
+        <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+      </div>
+      <div class="hero__content" id="heroContent">
+        <p class="hero__eyebrow reveal">8 Feb 2019 — Nuestro Sí &nbsp;·&nbsp; 23 Ago 2023 — Nuestro Para Siempre</p>
+        <h1 class="hero__title reveal delay-1">
+          <span class="hero__title-line">Jesús</span>
+          <span class="hero__ampersand">&amp;</span>
+          <span class="hero__title-line">Claudia</span>
+        </h1>
+        <p class="hero__subtitle reveal delay-2">7 Años Juntos · 3 Años de Casados</p>
+        <div class="hero__divider reveal delay-2"><span></span><span class="dot">♥</span><span></span></div>
+        <p class="hero__date reveal delay-3">8 de Febrero de 2019 — 23 de Agosto de 2023 · Celebrando el 23 de Agosto de 2026</p>
+        <div class="hero__badges reveal delay-3">
+          <span class="hero__badge">💍 8 Feb 2019 — Nos hicimos novios</span>
+          <span class="hero__badge hero__badge--accent">👰🤵 23 Ago 2023 — ¡Nos casamos!</span>
+        </div>
+        <div class="hero__actions reveal delay-3">
+          <a href="#telon" class="btn btn--gold">Caminar nuestra historia</a>
+          <a href="#historia" class="btn btn--ghost">Ver fotos</a>
+        </div>
+        <a href="#contador" class="hero__scroll" aria-label="Deslizar hacia abajo">
+          <span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTADOR DUAL -->
+    <section id="contador" class="counter section">
+      <div class="container">
+        <p class="section__eyebrow reveal">Cada segundo a tu lado</p>
+        <h2 class="section__title reveal">Nuestro tiempo juntos</h2>
+        <p class="section__desc reveal">Desde aquel <strong>8 de Febrero de 2019</strong> que dijimos sí, y desde el <strong>23 de Agosto de 2023</strong> que sellamos nuestro para siempre.</p>
+        <div class="counter__badges reveal">
+          <div class="counter__badge counter__badge--gold">
+            <span class="counter__badge-icon">💍</span>
+            <span class="counter__badge-text"><strong id="juntosYears">7</strong> años juntos</span>
+            <span class="counter__badge-sub" id="juntosDays">— días desde el 8 Feb 2019</span>
+          </div>
+          <div class="counter__badge counter__badge--accent">
+            <span class="counter__badge-icon">👰🤵</span>
+            <span class="counter__badge-text"><strong id="casadosYears">3</strong> años casados</span>
+            <span class="counter__badge-sub">desde el 23 Ago 2023</span>
+          </div>
+        </div>
+        <div class="counter__grid reveal" id="counterGrid">
+          <div class="counter__card">
+            <span class="counter__number" id="days">—</span>
+            <span class="counter__label">Días casados</span>
+          </div>
+          <div class="counter__card">
+            <span class="counter__number" id="hours">—</span>
+            <span class="counter__label">Horas</span>
+          </div>
+          <div class="counter__card">
+            <span class="counter__number" id="minutes">—</span>
+            <span class="counter__label">Minutos</span>
+          </div>
+          <div class="counter__card counter__card--accent">
+            <span class="counter__number" id="seconds">—</span>
+            <span class="counter__label">Segundos</span>
+          </div>
+        </div>
+        <p class="counter__since reveal">Contador principal: casados desde el <strong>23 de Agosto de 2023</strong> · Actualizado en vivo ♥</p>
+        <p class="counter__since counter__since--muted reveal" id="counterJuntosLine">Juntos desde el <strong>8 de Febrero de 2019</strong> — <span id="juntosTotalDays">—</span> días de historia</p>
+      </div>
+    </section>
+
+    <!-- TELÓN CINEMATOGRÁFICO — ÚNICO stage: CERRADO → ABRE → 107 fotos → CIERRA -->
+    <section id="telon" class="telon" aria-label="Un instante, dos miradas — Nuestro telón">
+      <div class="telon__intro container">
+        <p class="telon__eyebrow reveal">Desliza para abrir nuestro recuerdo</p>
+        <h2 class="telon__title reveal">Un instante, <em>dos miradas</em></h2>
+        <p class="telon__lede reveal">Se abre al scrollear — pasa por nuestras 177 fotos desde 2018 a 2026 — y al final se vuelve a cerrar.</p>
+        <div class="telon__hint reveal"><span class="telon__hint-line"></span><span>↓ Desliza para abrir ↓</span><span style="font-size:0.72em; letter-spacing:0.12em; opacity:0.85; font-weight:400; text-transform:none">Se abre al scrollear</span></div>
+      </div>
+      <div class="telon__wrap" id="telonWrap">
+        <div class="telon__stage" id="telonStage">
+          <div class="telon__topbar">
+            <div class="telon__rec"><span class="telon__rec-dot"></span> ESCENA — 2018 · 2026</div>
+            <div class="telon__timecode" id="telonTime">00:00 / 00:28</div>
+          </div>
+          <div class="telon__frame" id="telonFrame">
+            <div class="telon__center" id="telonCenter" role="img" aria-label="Foto actual de nuestra historia"></div>
+            <div class="telon__center telon__center--next" id="telonCenterNext" aria-hidden="true"></div>
+            <div class="telon__half telon__half--left" id="telonLeft" aria-hidden="true"></div>
+            <div class="telon__half telon__half--right" id="telonRight" aria-hidden="true"></div>
+            <div class="telon__seam" aria-hidden="true"></div>
+          </div>
+          <div class="telon__vignette" aria-hidden="true"></div>
+          <div class="telon__grain" aria-hidden="true"></div>
+          <div class="telon__caption" aria-hidden="true">
+            <span class="telon__cap-line" id="telonCap1">Ella.</span>
+            <span class="telon__cap-line" id="telonCap2">Él.</span>
+            <span class="telon__cap-line" id="telonCap3">Un mismo instante</span>
+          </div>
+          <div class="telon__bottom">
+            <div class="telon__year" id="telonYear">2018</div>
+            <div class="telon__progress" aria-hidden="true"><div class="telon__progress-fill" id="telonProgressFill"></div></div>
+            <div class="telon__counter" id="telonCounter">1 / 107</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- deprecated camino anchor kept hidden for old links -->
+    <div id="camino" aria-hidden="true" style="display:none"></div>
+
+    <!-- CARTA -->
+    <section id="carta" class="letter section section--cream">
+      <div class="container container--narrow">
+        <div class="letter__card reveal">
+          <div class="letter__ornament">— ♥ —</div>
+          <p class="letter__eyebrow">Una carta para vos</p>
+          <h2 class="letter__title">Mi amor, Claudia</h2>
+          <div class="letter__body">
+            <p>
+              El 8 de Febrero de 2019 te pedí que seas mi novia y me regalaste el sí más lindo de mi vida. Ese día entendí que quería caminar todos mis días a tu lado. Cuatro años después, el 23 de Agosto de 2023, te vi caminar hacia mí vestida de novia y supe, con una certeza que me atravesó el pecho, que todos mis días tendrán tu nombre. Ese día no solo nos casamos: sellamos la promesa más hermosa — elegirnos todos los días, en lo simple y en lo inmenso, en la risa y en el abrazo que repara.
+            </p>
+            <p>
+              En estos siete años juntos —tres de ellos como esposos— aprendí que el amor no es solo fuegos artificiales, es el café de la mañana, el mensaje de
+              “llegaste bien?”, la mano que busca a la otra sin mirar, los planes que soñamos despacito y los que nos sorprendieron
+              y igual abrazamos juntos. Sos mi compañera, mi casa, mi calma y mi aventura. Cada foto de estos años es un pedacito
+              de nosotros que quiero guardar para siempre, pero ninguna le gana a mirarte hoy y pensar: qué suerte la mía.
+            </p>
+            <p>
+              Gracias por estos siete años de historia y por estos tres años de casados que me hicieron el hombre más feliz. Lo que viene me ilusiona más que nunca:
+              seguir creciendo, reírnos hasta que duela la panza, sostenernos cuando toque, viajar, soñar y construir esa vida
+              que solo nosotros entendemos. Te amo más que ayer y menos que mañana — y esa es la única cuenta que quiero seguir sacando.
+              Feliz aniversario, mi vida. Por muchos años más, siempre vos y yo.
+            </p>
+          </div>
+          <div class="letter__sign">
+            <span class="letter__sign-line"></span>
+            <p class="letter__sign-name">Jesús</p>
+            <p class="letter__sign-date">8 Feb 2019 — 23 Ago 2026 · 7 años juntos · 3 años casados</p>
+          </div>
+          <p class="letter__edit-hint">✎ Podés editar este texto directamente en <code>index.html</code> — sección <code>#carta</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE — pin horizontal: scroll vertical desliza a la derecha -->
+    <section id="historia" class="timeline section historia--pin" aria-label="Nuestra historia en fotos 2018—2026">
+      <div class="historia__sticky" id="historiaSticky">
+        <div class="historia__head">
+          <div class="container">
+            <p class="section__eyebrow reveal">2018 — 2026</p>
+            <h2 class="section__title reveal">Nuestra historia en fotos</h2>
+            <p class="section__desc reveal">Deslizá hacia abajo para avanzar horizontal — cada tarjeta es un año — y deslizá el carrusel interno para ver sus fotos.</p>
+          </div>
+        </div>
+        <div class="historia__viewport" id="historiaViewport">
+          <div id="timelineRoot" class="timeline__root timeline__track">
+            <p class="timeline__loading">Cargando recuerdos…</p>
+          </div>
+        </div>
+        <div class="historia__progress" aria-hidden="true"><div class="historia__progress-fill" id="historiaProgress"></div></div>
+        <div class="historia__dots" id="historiaDots" aria-hidden="true"></div>
+        <div class="historia__hint" aria-hidden="true"><span class="historia__hint-line"></span><span>Scroll ↓ avanza →</span></div>
+      </div>
+    </section>
+
+    <!-- FAVORITOS / MOSAICO -->
+    <section id="favoritos" class="favorites section section--cream">
+      <div class="container">
+        <p class="section__eyebrow reveal">Inolvidables</p>
+        <h2 class="section__title reveal">Favoritos de nuestra boda</h2>
+        <p class="section__desc reveal">Las que nos hacen volver a ese día con solo mirarlas — 23 de Agosto de 2023.</p>
+        <div id="favoritesGrid" class="favorites__grid reveal"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container container--narrow">
+        <p class="footer__hearts">♥ ♥ ♥</p>
+        <h2 class="footer__title">Por muchos años más…</h2>
+        <p class="footer__text">
+          Gracias por ser parte de nuestra historia.<br />
+          8 Feb 2019 — Nuestro sí · 23 Ago 2023 — Nuestro para siempre · ∞
+        </p>
+        <p class="footer__names">Jesús &amp; Claudia</p>
+        <p class="footer__date">08 · 02 · 2019 — 23 · 08 · 2023 — ∞</p>
+        <p class="footer__copy">Hecho con ♥ para nuestro aniversario · 7 años juntos · 3 años casados · 23 de Agosto de 2026</p>
+      </div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Visor de fotos">
+      <button class="lightbox__close" id="lbClose" aria-label="Cerrar (ESC)">×</button>
+      <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Anterior">‹</button>
+      <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Siguiente">›</button>
+      <div class="lightbox__stage">
+        <img id="lbImg" alt="" />
+        <p id="lbCaption" class="lightbox__caption"></p>
+      </div>
+      <div class="lightbox__backdrop" id="lbBackdrop"></div>
+    </div>
+
+    <audio id="bgAudio" preload="none" loop></audio>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <button id="toTop" class="to-top" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
