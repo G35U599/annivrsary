@@ -28,14 +28,14 @@ const WEDDING_DATE = new Date('2023-08-23T00:00:00')
 
 const YEAR_PHRASES = {
   '2018': 'Donde todo comenzó — miradas que ya decían futuro',
-  '2019': 'El año de nuestro sí — 8 Feb, el día que dijimos “seamos nosotros”',
+  '2019': 'El año de nuestro sí — 8 Feb “seamos nosotros”',
   '2020': 'Amor a prueba de distancia — más fuertes que nunca',
   '2021': 'Creciendo lado a lado — sueños que toman forma',
   '2022': 'El año de la promesa — el “¿querés casarte conmigo?”',
-  '2023': '¡Nos casamos! — 23 Ago, el día más feliz de nuestras vidas',
-  '2024': 'Nuestro primer año de casados — aprendiendo a ser hogar',
+  '2023': '¡Nos casamos! — 23 Ago, el día más feliz',
+  '2024': 'Primer año de casados — aprendiendo a ser hogar',
   '2025': 'Amor que madura — cómplices de cada día',
-  '2026': 'Tres años casados, siete juntos — y toda una vida por delante',
+  '2026': 'Tres años casados, siete juntos — y siempre más',
 }
 
 const YEAR_BADGES = {
